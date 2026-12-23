@@ -8,22 +8,33 @@ public struct TileRect: Equatable, Sendable {
 }
 
 public enum TilePlanner {
-    /// 按 tileSize + overlap 切分，边缘 tile 收缩到图像边界。
+    /// 按 tileSize + overlap 切分；最后一列/行贴边取满块，避免细窄块与漏边。
+    /// 相邻块间距不超过 tileSize - overlap，配合「裁边 overlap/2」可无缝拼接。
     public static func plan(imageSize: CGSize, tileSize: Int, overlap: Int) -> [TileRect] {
+        let width = Int(imageSize.width)
+        let height = Int(imageSize.height)
         let step = max(1, tileSize - overlap)
-        var rects: [TileRect] = []
-        var y = 0
-        while y < Int(imageSize.height) {
+        func origins(_ length: Int) -> [Int] {
+            if length <= tileSize { return [0] }
+            var values: [Int] = []
             var x = 0
-            while x < Int(imageSize.width) {
-                let w = min(tileSize, Int(imageSize.width) - x)
-                let h = min(tileSize, Int(imageSize.height) - y)
-                rects.append(TileRect(origin: CGPoint(x: x, y: y), size: CGSize(width: w, height: h)))
-                if x + tileSize >= Int(imageSize.width) { break }
+            while x + tileSize < length {
+                values.append(x)
                 x += step
             }
-            if y + tileSize >= Int(imageSize.height) { break }
-            y += step
+            let last = length - tileSize
+            if values.last != last { values.append(last) }
+            return values
+        }
+        let xs = origins(width)
+        let ys = origins(height)
+        var rects: [TileRect] = []
+        for y in ys {
+            for x in xs {
+                rects.append(TileRect(origin: CGPoint(x: x, y: y),
+                                      size: CGSize(width: min(tileSize, width - x),
+                                                   height: min(tileSize, height - y))))
+            }
         }
         return rects
     }

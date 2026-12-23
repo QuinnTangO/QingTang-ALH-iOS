@@ -23,10 +23,13 @@ public struct ModelDescriptor: Codable, Identifiable, Sendable {
 }
 
 public enum BuiltinModels {
-    /// MVP 默认模型，quinn 定版包到后接入 .mlpackage 并补 checksum。
+    /// MVP 默认模型：Real-ESRGAN general-x4v3（dn=0.5），输入 256、4 倍放大。
+    /// overlap 80 配合每块裁边 40 实现无缝拼接（感受野半径约 34px）。
     public static let generalX4V3 = ModelDescriptor(
-        id: "realesrgan-general-x4v3", version: "待定版", scale: 4,
-        tileSize: 256, license: "BSD-3", sizeMB: 2.5,
-        note: "Real-ESRGAN general-x4v3，100% ANE（quinn 基准）")
+        id: "realesrgan-general-x4v3", version: "160fa0a", scale: 4,
+        tileSize: 256, overlap: 80,
+        checksumSHA256: "4391bfe9a533849ac5d558633a25210d94b630c0d2dae5552b35f1ba47feca5e",
+        license: "BSD-3-Clause", sizeMB: 2.5,
+        note: "Real-ESRGAN general-x4v3，ANE 优先")
     public static let all: [ModelDescriptor] = [generalX4V3]
 }

@@ -51,7 +51,7 @@ struct RootView: View {
         HStack(spacing: 8) {
             Image(systemName: "sparkles.rectangle.stack")
                 .font(.system(size: 22))
-            Text(AppIdentity.placeholderAppName)
+            Text(AppIdentity.appName)
                 .font(.system(size: DesignTokens.brandTitleSize, weight: .bold))
             Spacer()
         }

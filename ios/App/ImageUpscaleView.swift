@@ -79,7 +79,7 @@ struct ImageUpscaleView: View {
             HStack {
                 Text("超分模型").font(.system(size: DesignTokens.labelSize))
                 Spacer()
-                Text("通用 realesr-general-x4v3（待接入）")
+                Text("Real-ESRGAN general-x4v3 · Core ML")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             HStack {
@@ -124,7 +124,7 @@ struct ImageUpscaleView: View {
 
     private func compareCard(source: UIImage, result: UIImage) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("结果对比（占位引擎，非超分效果）")
+            Text("结果对比（左原图 / 右 \(scale.label)）")
                 .font(.system(size: DesignTokens.cardTitleSize, weight: .bold))
             GeometryReader { geo in
                 ZStack(alignment: .leading) {

@@ -59,7 +59,7 @@ struct SettingsView: View {
                             Label(AppIdentity.githubHandle, systemImage: "link")
                                 .font(.subheadline)
                         }
-                        Text("原作者 \(AppIdentity.upstreamAuthor) · GPL-3.0 · 占位名待定")
+                        Text("原作者 \(AppIdentity.upstreamAuthor) · GPL-3.0 · v\(AppIdentity.version) (\(AppIdentity.build))")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity)
@@ -73,11 +73,44 @@ struct SettingsView: View {
 }
 
 struct LicenseView: View {
+    private enum Document: String, CaseIterable {
+        case gpl = "GPL-3.0"
+        case thirdParty = "第三方声明"
+        case antiClaude = "附加限制"
+
+        var resource: String {
+            switch self {
+            case .gpl: return "LICENSE"
+            case .thirdParty: return "THIRD_PARTY_NOTICES.md"
+            case .antiClaude: return "ANTI-CLAUDE-LICENSE.md"
+            }
+        }
+    }
+
+    @State private var document: Document = .gpl
+
     var body: some View {
-        ScrollView {
-            Text("GPL-3.0 全文见仓库根目录 LICENSE；第三方模型与组件许可见 THIRD_PARTY_NOTICES.md；青棠新写部分见 ANTI-CLAUDE-LICENSE.md。打包时将三份文件随包内置并在此页展示全文。")
-                .padding()
+        VStack(spacing: 0) {
+            Picker("许可文本", selection: $document) {
+                ForEach(Document.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .padding()
+            ScrollView {
+                Text(licenseText)
+                    .font(.caption.monospaced())
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+            }
         }
         .navigationTitle("开源许可")
+    }
+
+    private var licenseText: String {
+        guard let url = Bundle.main.url(forResource: document.resource, withExtension: nil),
+              let text = try? String(contentsOf: url, encoding: .utf8) else {
+            return "未找到随包许可文件 \(document.resource)，请查看仓库根目录。"
+        }
+        return text
     }
 }

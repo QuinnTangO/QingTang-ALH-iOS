@@ -20,53 +20,81 @@ public enum InferenceError: Error, LocalizedError {
 /// 业务层只依赖此协议；Core ML 为主引擎，Metal/MPSGraph 做前后处理与兜底。
 public protocol InferenceEngine: Sendable {
     var model: ModelDescriptor { get }
-    /// 输入一个 tile（CGImage），输出放大后的 tile。
+    /// 输入一个 tile（CGImage，不超过模型输入尺寸），输出放大后的 tile（尺寸 = 输入 × model.scale）。
     func upscaleTile(_ tile: CGImage) async throws -> CGImage
 }
 
-/// 模型未到前的占位实现：原样返回 tile，链路可先行联调，禁止冒充超分结果。
-public struct PlaceholderEngine: InferenceEngine {
-    public let model: ModelDescriptor
-    public init(model: ModelDescriptor = BuiltinModels.generalX4V3) { self.model = model }
-    public func upscaleTile(_ tile: CGImage) async throws -> CGImage { tile }
-}
-
 /// Core ML 真推理引擎：general-x4v3，固定输入 256x256 RGB -> 输出 1024x1024。
-/// 模型文件随包内置（models/realesr-general-x4v3/，二进制走 Git LFS），
-/// 运行时从 App bundle 加载 .mlmodelc。computeUnits 优先 ANE，
-/// 与 .all 对比后按模型卡定版（docs 见 models/MODEL-CARD-general-x4v3.md）。
-/// 注意：该转换包为 iOS 18+ MLProgram，最低系统版本待青棠定版。
+/// 模型文件随包内置（Xcode 把 .mlpackage 编译成 .mlmodelc），运行时从 App bundle 加载。
+/// 不足 256 的 tile 先做边缘拉伸补边，推理后裁回有效区域。
 public final class CoreMLEngine: InferenceEngine, @unchecked Sendable {
     public let model: ModelDescriptor
     private let mlModel: MLModel?
+    private let inputName: String
+    private let outputName: String?
+    private let ciContext = CIContext()
 
     public init(model: ModelDescriptor = BuiltinModels.generalX4V3,
                 bundle: Bundle = .main) {
         self.model = model
+        var loaded: MLModel?
         if let url = bundle.url(forResource: "realesr_general_x4v3_dni05_256_fp16", withExtension: "mlmodelc") {
             let config = MLModelConfiguration()
             config.computeUnits = .cpuAndNeuralEngine
-            self.mlModel = try? MLModel(contentsOf: url, configuration: config)
-        } else {
-            self.mlModel = nil
+            loaded = try? MLModel(contentsOf: url, configuration: config)
         }
+        self.mlModel = loaded
+        self.inputName = loaded?.modelDescription.inputDescriptionsByName.keys.first ?? "input_image"
+        self.outputName = loaded?.modelDescription.outputDescriptionsByName.keys.first
     }
+
+    public var isModelAvailable: Bool { mlModel != nil }
 
     public func upscaleTile(_ tile: CGImage) async throws -> CGImage {
         guard let mlModel else { throw InferenceError.modelNotBundled(model.id) }
-        let inputName = mlModel.modelDescription.inputDescriptionsByName.keys.first ?? "input"
-        let provider = try MLDictionaryFeatureProvider(dictionary: [
-            inputName: MLFeatureValue(cgImage: tile, pixelsWide: 256, pixelsHigh: 256,
-                                      pixelFormatType: kCVPixelFormatType_32BGRA, options: nil)
-        ])
+        let inputSize = model.tileSize ?? 256
+        let prepared = Self.padded(tile, width: inputSize, height: inputSize)
+        let value = try MLFeatureValue(cgImage: prepared, pixelsWide: inputSize, pixelsHigh: inputSize,
+                                       pixelFormatType: kCVPixelFormatType_32BGRA, options: nil)
+        let provider = try MLDictionaryFeatureProvider(dictionary: [inputName: value])
         let output = try await mlModel.prediction(from: provider)
-        for name in output.featureNames {
-            if let buffer = output.featureValue(for: name)?.imageBufferValue {
-                let ci = CIImage(cvPixelBuffer: buffer)
-                let context = CIContext()
-                if let cg = context.createCGImage(ci, from: ci.extent) { return cg }
-            }
+        guard let featureName = outputName ?? output.featureNames.first,
+              let buffer = output.featureValue(for: featureName)?.imageBufferValue else {
+            throw InferenceError.tileFailed("模型输出无图像")
         }
-        throw InferenceError.tileFailed("模型输出无图像")
+        let ci = CIImage(cvPixelBuffer: buffer)
+        guard let full = ciContext.createCGImage(ci, from: ci.extent) else {
+            throw InferenceError.tileFailed("无法读取模型输出")
+        }
+        let valid = CGRect(x: 0, y: 0,
+                           width: tile.width * model.scale,
+                           height: tile.height * model.scale)
+        guard let cropped = full.cropping(to: valid) else {
+            throw InferenceError.tileFailed("模型输出尺寸不足")
+        }
+        return cropped
+    }
+
+    /// 内容贴左上，右侧/底部用边缘像素拉伸补足到模型输入尺寸；推理后由调用方裁掉补边。
+    private static func padded(_ tile: CGImage, width: Int, height: Int) -> CGImage {
+        if tile.width == width && tile.height == height { return tile }
+        let context = CGContext(data: nil, width: width, height: height,
+                                bitsPerComponent: 8, bytesPerRow: 0,
+                                space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        let w = tile.width
+        let h = tile.height
+        context.draw(tile, in: CGRect(x: 0, y: height - h, width: w, height: h))
+        if w < width, let right = tile.cropping(to: CGRect(x: w - 1, y: 0, width: 1, height: h)) {
+            context.draw(right, in: CGRect(x: w, y: height - h, width: width - w, height: h))
+        }
+        if h < height, let bottom = tile.cropping(to: CGRect(x: 0, y: h - 1, width: w, height: 1)) {
+            context.draw(bottom, in: CGRect(x: 0, y: 0, width: w, height: height - h))
+        }
+        if w < width, h < height,
+           let corner = tile.cropping(to: CGRect(x: w - 1, y: h - 1, width: 1, height: 1)) {
+            context.draw(corner, in: CGRect(x: w, y: 0, width: width - w, height: height - h))
+        }
+        return context.makeImage()!
     }
 }

@@ -27,3 +27,6 @@ models/weights/
 *.mobileprovision
 .env
 *.local.xcconfig
+
+# XcodeGen 生成工程（勿入库）
+ios/*.xcodeproj/

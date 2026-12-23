@@ -4,7 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "QingTangALH",
-    platforms: [.iOS(.v18)],
+    platforms: [.iOS("18.0")],
     products: [
         .library(name: "ALHCore", targets: ["ALHCore"]),
         .library(name: "ALHInference", targets: ["ALHInference"]),
