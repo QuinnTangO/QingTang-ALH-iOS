@@ -106,3 +106,10 @@ BitesBytesLab/RealESRGAN-General-x4v3-CoreML，哈希见 `models/SHA256SUMS`，
 - 超分模型 Real-ESRGAN general-x4v3（BSD-3-Clause，见 `models/LICENSES/`）
 - 原项目 [AlLHHH/ALH-Pro-Mobile](https://github.com/AlLHHH/ALH-Pro-Mobile)（GPL-3.0，商标保留，本仓库为改名 fork 的第三方派生版，非官方）
 - iOS 版维护：青棠，GitHub [QuinnTangO](https://github.com/QuinnTangO)
+
+## 发版规则（青棠定版）
+
+以后都走工作流打包：ALH 每次发版都用 GitHub Actions 工作流
+（`.github/workflows/build-ipa.yml`）在 macOS runner 上构建未签名 IPA
+并附到 Release，不手工打包。打 `v*` tag 自动触发，也可手动
+workflow_dispatch。模型二进制由工作流下载并按 `models/SHA256SUMS` 校验。
