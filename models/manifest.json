@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "realesrgan-general-x4v3",
+      "version": "160fa0ade56631568e0e13511d98e0053e8ab8a9",
+      "scale": 4,
+      "tileSize": 256,
+      "overlap": null,
+      "checksumSHA256": "4391bfe9a533849ac5d558633a25210d94b630c0d2dae5552b35f1ba47feca5e",
+      "license": "BSD-3（待小林清单确认）",
+      "sizeMB": 2.5,
+      "minChipTier": null,
+      "note": "MVP 默认模型，100% ANE，16.8ms/tile（iPhone 17 Pro，quinn 基准）"
+    }
+  ]
+}

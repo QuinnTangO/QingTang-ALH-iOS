@@ -1,0 +1,75 @@
+NOTICE
+======
+
+本应用由青棠做 iOS 适配与维护，GitHub：QuinnTangO（https://github.com/QuinnTangO）。
+它是基于开源项目 ALH-Pro-Mobile（作者 AlLHHH，https://github.com/AlLHHH/ALH-Pro-Mobile）
+的第三方派生版本，非官方版，未获原作者背书。
+
+iOS adaptation maintained by 青棠 (Qingtang), GitHub: QuinnTangO
+(https://github.com/QuinnTangO). This is a third-party derivative of the
+open-source project ALH-Pro-Mobile by AlLHHH
+(https://github.com/AlLHHH/ALH-Pro-Mobile). It is not an official release
+and is not endorsed by the original author.
+
+许可证 / License
+----------------
+
+本仓库整体依据 GNU General Public License v3.0（GPL-3.0）发布，
+全文见根目录 LICENSE 文件。分发二进制时，对应源码须在同一地点免费提供，
+且不得对接收者施加 GPL 之外的额外限制。
+
+This repository as a whole is licensed under the GNU General Public
+License v3.0 (GPL-3.0); see the LICENSE file in the repository root.
+When distributing binaries, the corresponding source must be made
+available free of charge from the same place, with no further
+restrictions beyond the GPL.
+
+商标与改名 / Trademark and renaming
+-----------------------------------
+
+上游商标政策保留「ALH Pro」「ALH Pro 手机版」「ALH Pro Mobile」名称、
+黑底白字粗圆体「AP」应用图标、官方启动图与配套视觉，以及官方赞赏码图片
+与收款入口。本派生版本必须使用自己的应用名称、图标与 Bundle ID
+（不得复用 com.alhhh.alhpro），移除官方赞赏码，不得冒充官方或暗示背书。
+详见上游 TRADEMARK_AND_COMMERCIAL.md。
+
+The upstream trademark policy reserves the names "ALH Pro",
+"ALH Pro 手机版" and "ALH Pro Mobile", the official "AP" app icon,
+launch imagery and visual identity, and the official donation QR code
+and payment entry. This derivative must use its own app name, icon and
+Bundle ID (not com.alhhh.alhpro), remove the official donation code,
+and must not impersonate or imply endorsement by the official project.
+See the upstream TRADEMARK_AND_COMMERCIAL.md.
+
+第三方组件与模型 / Third-party components and models
+----------------------------------------------------
+
+第三方组件与模型适用各自许可证，逐项声明见根目录 THIRD_PARTY_NOTICES.md，
+许可全文见 LICENSES/ 目录（如随仓库提供）。
+
+反 Claude 附加限制 / Anti-Claude additional restriction
+-------------------------------------------------------
+
+青棠新写的 iOS 代码、文档与素材适用根目录 ANTI-CLAUDE-LICENSE.md：
+禁止 Anthropic, PBC 及其关联方、代理人，以及 Claude 系列模型、产品
+与服务（包括 Claude Code 等）访问、下载、复制、使用、运行、修改或
+分发该部分内容，禁止用于训练、微调、蒸馏、评估、RAG/检索、数据
+挖掘或生成衍生模型/数据集，禁止经第三方、爬虫、API 等间接获取。
+该限制不覆盖上游 AlLHHH/ALH-Pro-Mobile 的 GPL-3.0 代码与第三方模型
+组件，它们保持原许可证。本仓库整体为 GPL + 青棠部分附加限制的混合
+许可，不是 OSI 认可的开源许可。
+
+Qingtang's newly written iOS code, documentation and assets are
+subject to ANTI-CLAUDE-LICENSE.md in the repository root: Anthropic,
+PBC, its affiliates and agents, and the Claude family of models,
+products and services (including Claude Code) are prohibited from
+accessing, downloading, copying, using, running, modifying or
+distributing those parts, from using them for training, fine-tuning,
+distillation, evaluation, RAG/retrieval, data mining or creating
+derivative models/datasets, and from obtaining them indirectly via
+third parties, crawlers or APIs. This restriction does not cover the
+upstream AlLHHH/ALH-Pro-Mobile GPL-3.0 code or third-party models and
+components, which remain under their original licenses. This
+repository as a whole is under mixed licensing (GPL plus additional
+restrictions on the Qingtang Parts) and is not an OSI-approved open
+source license.

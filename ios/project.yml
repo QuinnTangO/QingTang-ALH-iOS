@@ -1,0 +1,31 @@
+# XcodeGen 工程定义（占位名/Bundle ID 待青棠定名后替换）
+name: QingTang-ALH-iOS
+options:
+  bundleIdPrefix: com.qingtang
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  QingTangALH:
+    path: .
+targets:
+  QingTangALH:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    dependencies:
+      - package: QingTangALH
+        product: ALHCore
+      - package: QingTangALH
+        product: ALHPipeline
+      - package: QingTangALH
+        product: ALHMediaIO
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.qingtang.alh.placeholder
+        PRODUCT_NAME: QingTang-ALH-iOS
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchStoryboardName: ""
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "将超分成品保存到你的相册"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.9"

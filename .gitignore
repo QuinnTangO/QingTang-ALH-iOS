@@ -1,0 +1,29 @@
+# Xcode / macOS
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# 模型权重（不入 git，见 models/README.md）
+*.mlpackage/
+*.mlmodelc/
+*.mlmodel
+*.pth
+*.onnx
+*.param
+*.bin
+models/weights/
+
+# 密钥与本地配置
+*.p12
+*.mobileprovision
+.env
+*.local.xcconfig
