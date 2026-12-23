@@ -13,6 +13,8 @@ targets:
     platform: iOS
     sources:
       - App
+      - path: ../models/realesr-general-x4v3/realesr_general_x4v3_dni05_256_fp16.mlpackage
+        buildPhase: resources
     dependencies:
       - package: QingTangALH
         product: ALHCore
