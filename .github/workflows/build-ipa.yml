@@ -3,6 +3,8 @@ name: Build unsigned IPA
 
 on:
   workflow_dispatch:
+  schedule:
+  - cron: "17 * * * *
   push:
     tags: ["v*"]
 
