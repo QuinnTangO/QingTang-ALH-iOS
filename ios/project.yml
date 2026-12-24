@@ -13,32 +13,60 @@ targets:
     platform: iOS
     sources:
       - App
-      - path: ../models/realesr-general-x4v3/realesr_general_x4v3_dni05_256_fp16.mlpackage
+      - path: ../models/ncnn/upx
+        type: folder
+        buildPhase: resources
+      - path: ../models/ncnn/video
+        type: folder
         buildPhase: resources
       - path: ../LICENSE
+        buildPhase: resources
+      - path: ../NOTICE
         buildPhase: resources
       - path: ../THIRD_PARTY_NOTICES.md
         buildPhase: resources
       - path: ../ANTI-CLAUDE-LICENSE.md
         buildPhase: resources
+      - path: ../LICENSES/ALHFrame-LICENSE.txt
+        buildPhase: resources
+      - path: ../LICENSES/ALHFrame-NOTICE.txt
+        buildPhase: resources
+      - path: ../LICENSES/ncnn-LICENSE.txt
+        buildPhase: resources
+      - path: ../LICENSES/MoltenVK-LICENSE.txt
+        buildPhase: resources
+      - path: ../LICENSES/BSD-3-Clause.txt
+        buildPhase: resources
+      - path: ../LICENSES/Apache-2.0.txt
+        buildPhase: resources
     dependencies:
       - package: QingTangALH
         product: ALHCore
       - package: QingTangALH
-        product: ALHPipeline
+        product: ALHPixel
       - package: QingTangALH
-        product: ALHMediaIO
+        product: ALHSuperRes
+      - package: QingTangALH
+        product: ALHVideoIO
+      - package: QingTangALH
+        product: ALHTimebase
+      - package: QingTangALH
+        product: ALHDedup
+      - package: QingTangALH
+        product: ALHSystem
+      - package: QingTangALH
+        product: ALHVideoPipeline
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.qingtang.alh
         PRODUCT_NAME: QingTang-ALH-iOS
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.2.0"
-        CURRENT_PROJECT_VERSION: "2"
+        MARKETING_VERSION: "0.3.0"
+        CURRENT_PROJECT_VERSION: "3"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_CFBundleDisplayName: "青棠 ALH"
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "将超分成品保存到你的相册"
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "将超分与补帧成品保存到你的相册"
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.9"

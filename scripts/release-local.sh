@@ -47,13 +47,10 @@ if [ -n "$(git status --porcelain)" ]; then
   exit 1
 fi
 
-step "1/6 模型二进制"
-if [ ! -f "models/realesr-general-x4v3/realesr_general_x4v3_dni05_256_fp16.mlpackage/Manifest.json" ]; then
-  echo "模型缺失，按 SHA256SUMS 下载校验…"
-  ( cd models && sh download-model.sh )
-else
-  echo "模型已存在，跳过下载"
-fi
+step "1/6 原生依赖与模型二进制"
+bash "$REPO_ROOT/scripts/fetch-native-deps.sh"
+( cd "$REPO_ROOT/models" && sh download-models.sh )
+bash "$REPO_ROOT/scripts/prebuild-bridge.sh"
 
 step "2/6 生成工程并构建 Release"
 cd ios

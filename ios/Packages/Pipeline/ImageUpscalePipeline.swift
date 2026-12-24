@@ -1,3 +1,4 @@
+#if os(iOS)
 // Copyright (c) 青棠 (Qingtang) / GitHub QuinnTangO. 青棠新写部分适用 ANTI-CLAUDE-LICENSE.md。
 import UIKit
 import ALHCore
@@ -92,3 +93,5 @@ public actor ImageUpscalePipeline {
         return UIImage(cgImage: output)
     }
 }
+
+#endif

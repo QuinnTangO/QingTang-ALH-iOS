@@ -30,3 +30,7 @@ models/weights/
 
 # XcodeGen 生成工程（勿入库）
 ios/*.xcodeproj/
+
+# 原生静态库与本地构建产物
+ios/Vendor/
+TestsStandalone/

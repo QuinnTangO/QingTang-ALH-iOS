@@ -1,10 +1,9 @@
 # Copyright (c) 青棠 (Qingtang) / GitHub QuinnTangO. 青棠新写部分适用 ANTI-CLAUDE-LICENSE.md。
 name: Build unsigned IPA
 
+# 本地发版为主（scripts/release-local.sh）；此工作流仅作手动备用通道，避免 runner 排队干扰本地发版
 on:
   workflow_dispatch:
-  push:
-    tags: ["v*"]
 
 permissions:
   contents: write
@@ -17,8 +16,9 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Download model and verify SHA256
-        working-directory: models
-        run: sh download-model.sh
+        run: |
+          sh models/download-models.sh
+          bash scripts/fetch-native-deps.sh
       - name: Generate Xcode project
         working-directory: ios
         run: xcodegen generate
@@ -55,4 +55,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ios/QingTang-ALH-iOS-unsigned.ipa
-          generate_release_notes: true
+          generate_release_notes: false

@@ -1,10 +1,11 @@
-# QingTang-ALH-iOS（占位名，App 正式名待青棠定）
+# 青棠 ALH（QingTang-ALH-iOS）
 
 > **混合许可**：本仓库不是 OSI 认可的纯开源。上游代码 GPL-3.0、第三方模型/组件各循原许可、青棠新写部分适用 ANTI-CLAUDE-LICENSE.md（禁止 Anthropic/Claude 使用与训练）。详见文末许可证章节。
 
 ALH Pro 的 iOS 版：本地 AI 图片/视频超分增强，全部在本机处理、不上传。
 
-- **样式**：照开源原版 [AlLHHH/ALH-Pro-Mobile](https://github.com/AlLHHH/ALH-Pro-Mobile) 复刻，只适配 iOS 端，不做跨平台。
+- **名称与包名**：正式名称「青棠 ALH」，Bundle ID `com.qingtang.alh`；样式参照开源原版 [AlLHHH/ALH-Pro-Mobile](https://github.com/AlLHHH/ALH-Pro-Mobile)，只适配 iOS 端。
+- **原生推理栈**：ncnn（Vulkan/Metal GPU 经 MoltenVK，CPU NEON 兜底）跑上游 5 个超分模型与 RIFE 4.13/4.6；ALH Frame 5.1 光流内核由 Apache-2.0 上游 C++ 源码（同源 `gcca8b3c2`）直接编译；AVFoundation 负责解码/编码/音频。
 - **标识**：GitHub [QuinnTangO](https://github.com/QuinnTangO) + 青棠（启动页底部 / 关于页 / 设置页底部）。
 - **原作者与许可证**：原项目 GPL-3.0，商标保留，fork 已改名（占位名），保留原作者与许可证声明，详见 `LICENSE` 与 `NOTICE`。
 - **技术路线**：SwiftUI + Core ML 主引擎，Metal/MPSGraph 做前后处理与兜底，详见 `docs/架构方案定版.md`。
@@ -18,7 +19,7 @@ ALH Pro 的 iOS 版：本地 AI 图片/视频超分增强，全部在本机处�
 - [x] M0：工程骨架（SPM 多模块 + 四页复刻）
 - [ ] general-x4v3 真机跑通一张图（模型二进制接入中）
 - [x] M1：图片超分 MVP 链路（导入→tile 推理→对比→导出，CoreML 真推理代码已接入）
-- [ ] App 正式名与图标（待青棠定）
+- [x] App 正式名与图标（青棠 ALH / com.qingtang.alh，自绘方块图标）
 - [ ] 分发方式决策（GPL-3.0 与 App Store 摩擦，待青棠/法务定）
 
 ## 目录
@@ -107,9 +108,11 @@ BitesBytesLab/RealESRGAN-General-x4v3-CoreML，哈希见 `models/SHA256SUMS`，
 - 原项目 [AlLHHH/ALH-Pro-Mobile](https://github.com/AlLHHH/ALH-Pro-Mobile)（GPL-3.0，商标保留，本仓库为改名 fork 的第三方派生版，非官方）
 - iOS 版维护：青棠，GitHub [QuinnTangO](https://github.com/QuinnTangO)
 
-## 发版规则（青棠定版）
+## 发版规则（v0.3.0 起更新：本地直传为主，工作流备用）
 
-以后都走工作流打包：ALH 每次发版都用 GitHub Actions 工作流
-（`.github/workflows/build-ipa.yml`）在 macOS runner 上构建未签名 IPA
-并附到 Release，不手工打包。打 `v*` tag 自动触发，也可手动
-workflow_dispatch。模型二进制由工作流下载并按 `models/SHA256SUMS` 校验。
+发版首选本地直传（因 GitHub `macos-latest` runner 长期排队/配额受限）：
+`scripts/release-local.sh <版本号>` 在本机完成 模型 SHA256 校验 → 原生依赖拉取（ncnn/MoltenVK）→
+XcodeGen + `xcodebuild Release` → 打包未签名 IPA → `unzip -t` 与 SHA256 校验 → 打 `v*` tag 推送 →
+`gh release create` / `upload --clobber` → 回下载比对线上 SHA256。
+模型与原生二进制不进 git，分别由 `models/download-models.sh` 与 `scripts/fetch-native-deps.sh` 拉取并校验。
+GitHub Actions 工作流（`.github/workflows/build-ipa.yml`）保留为备用通道（同样跑上述下载校验脚本）。

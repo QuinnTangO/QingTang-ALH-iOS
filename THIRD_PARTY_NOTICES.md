@@ -85,3 +85,24 @@
 
 - 项目：https://github.com/KeepSafe/ReLinker
 - 许可：Apache License 2.0
+
+
+## 原生推理与内核补充（v0.3.0 起随包内置）
+
+- **ncnn**（`ncnn.framework` / 静态 `libncnn.a`）：
+  - 来源：https://github.com/Tencent/ncnn （官方 20261020 iOS Vulkan 预编译包）
+  - 许可证：BSD-3-Clause，版权行见 `LICENSES/ncnn-LICENSE.txt`
+- **MoltenVK**（静态 `libMoltenVK.a`）：
+  - 来源：https://github.com/KhronosGroup/MoltenVK （v1.4.2 `MoltenVK-all.tar`）
+  - 许可证：Apache-2.0，全文见 `LICENSES/MoltenVK-LICENSE.txt`
+- **ALH Frame 光流补帧内核**（静态编译 `alhift` C++ 内核，`alhift-5.1+gcca8b3c2+abi2`）：
+  - 来源：https://github.com/AlLHHH/ALH-Frame （与上游 Android `libalhift.so` 同源 commit，源码构建 ID 哈希完全一致）
+  - 许可证：Apache-2.0，全文见 `LICENSES/ALHFrame-LICENSE.txt`，声明见 `LICENSES/ALHFrame-NOTICE.txt`
+  - 按 Apache-2.0 第 4(d) 条与 NOTICE 要求在 App「设置 → 关于」页展示：
+    `Based on ALH Frame by AlLHHH — https://github.com/AlLHHH/ALH-Frame`
+- **RIFE 自定义采样层 `rife.Warp`**（`rife_warp_core.c` / `rife_warp_layer.cpp`）：
+  - 来源：上游 `ALH-Pro-Mobile/Native/rife_warp`（源自 TNTwise/rife-ncnn-vulkan，Copyright (c) 2020 nihui；Practical-RIFE Copyright (c) 2021 hzwer）
+  - 许可证：MIT（对应算法与 Warp 部分）；RIFE 模型权重见上游第三方声明与 BSD/MIT 许可说明
+- **ncnn 超分与 RIFE 模型权重**（`.param` / `.bin`）：
+  - 来源：上游 `AlLHHH/ALH-Pro-Mobile` 仓库 `Assets/models/`（固定 commit `87ffb29b283654d75426374f5ff3ccbe9f964ae0`，18 个文件经 `models/SHA256SUMS` 校验）
+  - 各模型许可证：Real-ESRGAN 系列 BSD-3-Clause；Real-CUGAN BSD-3-Clause（见上游 THIRD_PARTY_NOTICES）；RIFE 权重遵循 Practical-RIFE 原许可；LSDIR Compact R3 CC-BY-4.0（上游已声明）；x4plus 沿用上游随包声明，详见 `THIRD_PARTY_NOTICES.md` 与上游说明

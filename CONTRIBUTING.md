@@ -1,8 +1,8 @@
 # 仓库规则
 
-- 发版走工作流打包（青棠定版）：每次发版用 GitHub Actions
-  `.github/workflows/build-ipa.yml` 构建未签名 IPA 附到 Release，
-  不手工打包。打 `v*` tag 触发。
+- 发版以本地脚本直传为主（CI macOS runner 排队受限）：运行
+  `scripts/release-local.sh <版本号>` 完成构建、校验、打 tag 与 Release 上传。
+  `.github/workflows/build-ipa.yml` 作为备用通道保留（打 `v*` tag 或手动触发）。
 - 模型二进制不直接入 git：走 Git LFS 或 `models/download-model.sh`
   下载 + `models/SHA256SUMS` 校验。
 - 青棠新写文件单独标版权行；混合许可口径见 README 首屏与
